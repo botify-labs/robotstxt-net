@@ -39,13 +39,15 @@ namespace TestRobotsTxt
         [InlineData("#", false, null, null)]
         [InlineData("  :  #", false, "", null)]
         [InlineData("allow: \t\tfoo\t# Bar", true, "allow", "foo")]
-        public void TestGetKeyAndValueFrom(string line, bool rc, string expectedKey, string expectedValue)
+        public void TestGetKeyAndValueFrom(string line, bool rc, string? expectedKey, string? expectedValue)
         {
             var actual = RobotsTxtParser.GetKeyAndValueFrom(out var key, out var value, Encoding.UTF8.GetBytes(line));
             Assert.Equal(rc, actual);
+#pragma warning disable CA2265 // null means "not found", which is not the same as empty
             var k = key == null ? null : Encoding.UTF8.GetString(key.ToArray());
             Assert.Equal(expectedKey, k);
             var v = value == null ? null : Encoding.UTF8.GetString(value.ToArray());
+#pragma warning restore CA2265
             Assert.Equal(expectedValue, v);
         }
 
